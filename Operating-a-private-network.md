@@ -1,5 +1,3 @@
-## Operating a private network
-
 ### Defining the private genesis state
 First, you'll need to create the genesis state of your networks, which all nodes need to be aware of and agree upon. This consists of a JSON file is called `genesis.json`:
 ```json
