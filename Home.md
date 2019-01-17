@@ -3,6 +3,8 @@ Welcome to the lemochain-go wiki!
 ### ENGLISH
 - [Operating a private network](https://github.com/LemoFoundationLtd/lemochain-go/wiki/Operating-a-private-network)
 
+- [How to connect dev-net](https://github.com/LemoFoundationLtd/lemochain-go/wiki/How-to-connect-dev-net)
+
 
 ### 中文
 - [定制LemoChain](https://github.com/LemoFoundationLtd/lemochain-go/wiki/定制LemoChain)
