@@ -1,6 +1,7 @@
-1. Download the newest [LemoChain](https://github.com/LemoFoundationLtd/lemochain-go/releases), and then decompress it
+1. Download the newest [LemoChain](https://github.com/LemoFoundationLtd/lemochain-go/releases), then decompress it
 
-2. Set deputy node information in `whitelist` file. It is located in `datadir`
+2. We need Set deputy node information first to access dev-net
+	Enter the `data` directory. Make a file which named `whitelist` without suffix. Fill the file with the lines below:
 	```
 	5e3600755f9b512a65603b38e30885c98cbac70259c3235c9b3f42ee563b480edea351ba0ff5748a638fe0aeff5d845bf37a3b437831871b48fd32f33cd9a3c0@149.28.68.93:7003
 	ddb5fc36c415799e4c0cf7046ddde04aad6de8395d777db4f46ebdf258e55ee1d698fdd6f81a950f00b78bb0ea562e4f7de38cb0adf475c5026bb885ce74afb0@149.28.68.93:7005
@@ -11,9 +12,13 @@
 	c7021a9c903da38ed499f486dba4539fbe12b8878d43e566674beebd36746e77c827a2849db3c1289e0adf25fce294253be5e7c9bb65d0b94cf8a7ec34c91468@149.28.68.93:7007
 	```
 
-3. Double click `start.bat` to run a LemoChain node, and you can input `lemo.net.getConnections()` to see the connection information of dev-net.
+3. Double click `start.bat` to run a LemoChain node. It will show the progress of blocks synchronization. Wait a moment to its end
 
-4. Input `lemo.account.newKeyPair()` to create account, then record and save the `private`.
+4. Create an account. Input the command below:
+	```
+	lemo.account.newKeyPair()
+	```
+	It will pint your account `address`, and the account `private` which is used to transfer LEMO. Please copy and save the `private` to somewhere in your computer.
 
 5. Apply for LEMO on dev-net. Subscribe the official account in wechat named `LemoChain` . Send your account address, then you can receive LEMO on dev-net  
 ![wechat qr code](https://raw.githubusercontent.com/wiki/LemoFoundationLtd/lemochain-go/wechat_LemoChain.jpg)
