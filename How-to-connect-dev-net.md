@@ -5,12 +5,13 @@
 CREATE DATABASE lemochain;
 ```
 
-3. Set the database user and password: Enter the `data` directory, edit the `dbUri` line in file `config.json` like below (no brackets)
+3. Set the database user and password:  
+Enter the `data` directory, edit the `dbUri` line in file `config.json` like below (no brackets)
 ```
 "dbUri": "[user]:[password]@tcp(127.0.0.1:3306)/lemochain?charset=utf8mb4"
 ```
 
-4. We need Set deputy node information first to access dev-net:
+4. We need Set deputy node information first to access dev-net:  
    	Enter the `data` directory. Make a file which named `whitelist` without suffix. Fill the file with the lines below:
 	```
 	5e3600755f9b512a65603b38e30885c98cbac70259c3235c9b3f42ee563b480edea351ba0ff5748a638fe0aeff5d845bf37a3b437831871b48fd32f33cd9a3c0@149.28.68.93:7003
@@ -24,13 +25,14 @@ CREATE DATABASE lemochain;
 
 5. Double click `start.bat` to run a LemoChain node. It will show the progress of blocks synchronization. Wait a moment to its end
 
-6. Create an account: Input the command below:
+6. Create an account. Input the command below:
 	```
 	lemo.account.newKeyPair()
 	```
 	It will pint your account `address`, and the account `private` which is used to transfer LEMO. Please copy and save the `private` to somewhere in your computer.
 
-7. Apply for LEMO on dev-net: Subscribe the official account in wechat named `LemoChain` . Send your account address, then you can receive LEMO on dev-net  
+7. Apply for LEMO on dev-net:  
+Subscribe the official account in wechat named `LemoChain` . Send your account address, then you can receive LEMO on dev-net  
 ![wechat qr code](https://raw.githubusercontent.com/wiki/LemoFoundationLtd/lemochain-go/wechat_LemoChain.jpg)
 
 8. try commands by use SDK:
