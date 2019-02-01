@@ -5,7 +5,7 @@
 CREATE DATABASE lemochain;
 ```
 
-3. Set the database user and password: Enter the `data` folder, edit the `dbUri` line in file `config.json` like below (no brackets)
+3. Set the database user and password: Enter the `data` directory, edit the `dbUri` line in file `config.json` like below (no brackets)
 ```
 "dbUri": "[user]:[password]@tcp(127.0.0.1:3306)/lemochain?charset=utf8mb4"
 ```
