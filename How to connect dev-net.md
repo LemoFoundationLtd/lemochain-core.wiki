@@ -1,6 +1,16 @@
 1. Download the newest [LemoChain](https://github.com/LemoFoundationLtd/lemochain-go/releases), and then decompress it
 
-2. Set deputy node information in `whitelist` file. It is located in `datadir`
+2. Download and install [MySQL](https://dev.mysql.com/downloads/installer/) v5.3 or any later version. Create a database named `lemochain` by the command below
+```mysql
+CREATE DATABASE lemochain;
+```
+
+3. Set the database user and password. Enter the `data` folder, edit the `dbUri` line in file `config.json` like below (no brackets)
+```
+"dbUri": "[user]:[password]@tcp(127.0.0.1:3306)/lemochain?charset=utf8mb4"
+```
+
+4. Set deputy node information in `whitelist` file. It is located in `datadir`
 	```
 	5e3600755f9b512a65603b38e30885c98cbac70259c3235c9b3f42ee563b480edea351ba0ff5748a638fe0aeff5d845bf37a3b437831871b48fd32f33cd9a3c0@149.28.68.93:7003
 	ddb5fc36c415799e4c0cf7046ddde04aad6de8395d777db4f46ebdf258e55ee1d698fdd6f81a950f00b78bb0ea562e4f7de38cb0adf475c5026bb885ce74afb0@149.28.68.93:7005
@@ -11,14 +21,14 @@
 	c7021a9c903da38ed499f486dba4539fbe12b8878d43e566674beebd36746e77c827a2849db3c1289e0adf25fce294253be5e7c9bb65d0b94cf8a7ec34c91468@149.28.68.93:7007
 	```
 
-3. Double click `start.bat` to run a LemoChain node, and you can input `lemo.net.getConnections()` to see the connection information of dev-net.
+5. Double click `start.bat` to run a LemoChain node, and you can input `lemo.net.getConnections()` to see the connection information of dev-net.
 
-4. Input `lemo.account.newKeyPair()` to create account, then record and save the `private`.
+6. Input `lemo.account.newKeyPair()` to create account, then record and save the `private`.
 
-5. Apply for LEMO on dev-net. Subscribe the official account in wechat named `LemoChain` . Send your account address, then you can receive LEMO on dev-net  
+7. Apply for LEMO on dev-net. Subscribe the official account in wechat named `LemoChain` . Send your account address, then you can receive LEMO on dev-net  
 ![wechat qr code](https://raw.githubusercontent.com/wiki/LemoFoundationLtd/lemochain-go/wechat_LemoChain.jpg)
 
-6. try commands by use SDK
+8. try commands by use SDK
 	- Input `lemo.account.getBalance("YOUR ADDRESS")` to check if the LEMO is in your account
 	- Input `lemo.tx.sendTx("YOUR PRIVATE", {to:"ANOTHER ACCOUNT ADDRESS", amount:"10000000000000000"})` to transfer LEMO to others
 	- More commands are in this [doc](https://github.com/LemoFoundationLtd/lemo-client/blob/master/README.md)

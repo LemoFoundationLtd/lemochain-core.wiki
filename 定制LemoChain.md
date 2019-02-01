@@ -14,7 +14,7 @@ LemoChain可以通过创始块配置文件`genesis.json`实现定制。
 			"ip": "127.0.0.1",
 			"port": 7001,
 			"rank": 0,
-			"votes": 17
+			"votes": "17"
 		},
 		{
 			"minerAddress": "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
@@ -22,7 +22,7 @@ LemoChain可以通过创始块配置文件`genesis.json`实现定制。
 			"ip": "127.0.0.1",
 			"port": 7002,
 			"rank": 1,
-			"votes": 16
+			"votes": "16"
 		}
 	]
 }
@@ -94,7 +94,7 @@ lemo.account.newKeyPair()
 	"ip": "127.0.0.1",
 	"port": 7001,
 	"rank": 0,
-	"votes": 17
+	"votes": "17"
 }
 ```
 其中`minerAddress`为收益账号的账号地址，`nodeID`为矿工签名账号的`public`公钥

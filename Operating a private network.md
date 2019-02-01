@@ -14,7 +14,7 @@ First, you'll need to create the genesis state of your networks, which all nodes
 			"ip": "127.0.0.1",
 			"port": 7001,
 			"rank": 0,
-			"votes": 17
+			"votes": "17"
 		},
 		{
 			"minerAddress": "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
@@ -22,7 +22,7 @@ First, you'll need to create the genesis state of your networks, which all nodes
 			"ip": "127.0.0.1",
 			"port": 7002,
 			"rank": 1,
-			"votes": 16
+			"votes": "16"
 		}
 	]
 }
@@ -93,7 +93,7 @@ lemo.account.newKeyPair()
 	"ip": "127.0.0.1", // Deputy node IP address
 	"port": 7001, // The port to connect other nodes
 	"rank": 0, // The initial rank of all deputy nodes
-	"votes": 17 // The initial votes count
+	"votes": "17" // The initial votes count
 }
 ```
 The `minerAddress` is address of miner benefit account. The `nodeID` is `public` key of miner signing account
