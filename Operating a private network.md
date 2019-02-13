@@ -42,7 +42,7 @@ First, you'll need to create the genesis state of your networks, which all nodes
 
 With the genesis state defined in the above JSON file, you'll need to initialize every glemo node with it prior to starting it up to ensure all blockchain parameters are correctly set:
 ```
-glemo init path/to/genesis.json
+glemo init path/to/genesis.json -datadir=path/to/custom/data/folder
 ```
 
 ### configuration file
@@ -72,7 +72,7 @@ chainID | description
 Deputy nodes confirm transactions and produce blocks.
 1. Run glemo with `console` command.
 ```
-glemo console
+glemo console -datadir=path/to/custom/data/folder
 ```
 2. Create miner benefit account to receive mining benefit
 ```
@@ -100,7 +100,7 @@ The `minerAddress` is address of miner benefit account. The `nodeID` is `public`
 
 5. Remove the directory `chaindata` in datadir, restart node
 ```
-glemo console
+glemo console -datadir=path/to/custom/data/folder
 ```
 Start mining
 ```

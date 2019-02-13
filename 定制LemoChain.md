@@ -42,7 +42,7 @@ LemoChain可以通过创始块配置文件`genesis.json`实现定制。
 
 填好上面这个JSON文件中的配置，我们需要在启动每个Lemo节点前对其进行初始化
 ```
-glemo init path/to/genesis.json
+glemo init path/to/genesis.json -datadir=path/to/custom/data/folder
 ```
 
 ### 配置文件
@@ -73,7 +73,7 @@ chainID | 说明
 共识节点负责记账和生产区块
 1. 启动节点控制台
 ```
-glemo console
+glemo console -datadir=path/to/custom/data/folder
 ```
 2. 创建矿工收益账号，用于储存收益余额
 ```
@@ -101,7 +101,7 @@ lemo.account.newKeyPair()
 
 5. 删除数据目录下的`chaindata`目录，重新启动节点
 ```
-glemo console
+glemo console -datadir=path/to/custom/data/folder
 ```
 开始挖矿
 ```
