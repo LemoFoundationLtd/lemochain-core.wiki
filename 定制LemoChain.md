@@ -54,7 +54,9 @@ glemo init path/to/genesis.json -datadir=path/to/custom/data/folder
 	"sleepTime": "3000",
 	"timeout": "10000",
 	"dbUri": "root:123456@tcp(127.0.0.1:3306)/lemochain?charset=utf8mb4",
-	"dbDriver": "mysql"
+	"dbDriver": "mysql",
+	"termDuration": "1000000",
+	"interimDuration":"1000"
 }
 ```
 - `chainID` LemoChain的ID
@@ -62,6 +64,8 @@ glemo init path/to/genesis.json -datadir=path/to/custom/data/folder
 - `timeout` 各节点出块的超时时间
 - `dbUri` 数据库连接地址。格式为`[用户名]:[密码]@tcp([IP]:[端口号])/[数据库名]?charset=utf8mb4`
 - `dbDriver` 数据库类型
+- `termDuration` 两个快照块之间间隔的区块数
+- `interimDuration` 过渡期区块数
 
 chainID | 说明
 ---|---
