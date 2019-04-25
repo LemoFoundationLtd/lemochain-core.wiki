@@ -1,4 +1,4 @@
-Welcome to the lemochain-go wiki!
+Welcome to the lemochain-core wiki!
 
 ### ENGLISH
 - [Operating a private network](https://github.com/LemoFoundationLtd/lemochain-go/wiki/Operating-a-private-network)
