@@ -1,1 +1,0 @@
-1. Download the newest [LemoChain-distribution](https://github.com/LemoFoundationLtd/lemochain-distribution), then decompress it
