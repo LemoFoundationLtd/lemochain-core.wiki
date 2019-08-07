@@ -7,18 +7,22 @@ LemoChain可以通过创始块配置文件`genesis.json`实现定制。
   "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
   "gasLimit": 105000000,
   "timestamp": 1539051657,
-  "deputyNodes":[
+  "deputyNodesInfo":[
 		{
-			"minerAddress": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
-			"nodeID": "0x5e3600755f9b512a65603b38e30885c98cbac70259c3235c9b3f42ee563b480edea351ba0ff5748a638fe0aeff5d845bf37a3b437831871b48fd32f33cd9a3c0",
-			"rank": 0,
-			"votes": "17"
+	    	"minerAddress":  "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
+			"incomeAddress": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
+			"nodeID":        "0x5e3600755f9b512a65603b38e30885c98cbac70259c3235c9b3f42ee563b480edea351ba0ff5748a638fe0aeff5d845bf37a3b437831871b48fd32f33cd9a3c0",
+			"host":          "10.0.22.23",
+			"port":          "7001",
+			"introduction":  "the first node",
 		},
 		{
-			"minerAddress": "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
-			"nodeID": "0xddb5fc36c415799e4c0cf7046ddde04aad6de8395d777db4f46ebdf258e55ee1d698fdd6f81a950f00b78bb0ea562e4f7de38cb0adf475c5026bb885ce74afb0",
-			"rank": 1,
-			"votes": "16"
+			"minerAddress":  "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
+			"incomeAddress": "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
+			"nodeID":        "0xddb5fc36c415799e4c0cf7046ddde04aad6de8395d777db4f46ebdf258e55ee1d698fdd6f81a950f00b78bb0ea562e4f7de38cb0adf475c5026bb885ce74afb0",
+			"host":          "10.0.22.23",
+			"port":          "7002",
+			"introduction":  "I am the second node",
 		}
 	]
 }
@@ -28,11 +32,13 @@ LemoChain可以通过创始块配置文件`genesis.json`实现定制。
 - `gasLimit` 创始块交易费用上限，用来限制块大小
 - `parentHash` 创始块的父块hash
 - `timestamp` 创始块建立时间，精确到秒
-- `deputyNodes` 初始的出块节点列表
-	- `minerAddress` 节点挖矿打包区块地址（此地址并不是收益地址，收益地址是申请候选节点的时候设置的地址）
+- `deputyNodesInfo` 初始的候选节点注册信息
+	- `minerAddress` 节点挖矿打包区块地址
+	- `incomeAddress` 收益地址
 	- `nodeID` 节点NodeID
-	- `rank` 节点的排名
-	- `votes` 节点的总票数
+	- `host` 节点的host
+	- `port` 节点的p2p port
+	- `introduction` 节点的自定义介绍
 
 填好上面这个JSON文件中的配置，我们需要在启动每个Lemo节点前对其进行初始化
 ```
