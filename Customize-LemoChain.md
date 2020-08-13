@@ -29,14 +29,16 @@ First, you'll need to create the genesis state of your networks, which all nodes
 - `parentHash` The parent block's hash of genesis block.
 - `timestamp` The genesis creation timestamp seconds.
 - `deputyNodes` Initial deputy node list
-	- `minerAddress` The account address to receive mining benefit
+	- `minerAddress` The address of the private key to sign block
+	- `incomeAddress` The account address to receive mining benefit
 	- `nodeID` The LemoChain node ID, it is from the public key whose private key is using for sign blocks
-	- `rank` The rank of all deputy nodes
-	- `votes` The votes count
+	- `host` The node's p2p host
+	- `port` The node's p2p port
+	- `introduction` introduction of the node
 
 With the genesis state defined in the above JSON file, you'll need to initialize every glemo node with it prior to starting it up to ensure all blockchain parameters are correctly set:
 ```
-glemo init path/to/genesis.json -datadir=path/to/custom/data/folder
+glemo init ./genesis.json -datadir=./data
 ```
 
 ### configuration file
@@ -54,12 +56,12 @@ It defines initial deputy node list and some running configuration about this no
 }
 ```
 - `chainID` The ID of LemoChain
-- `sleepTime` Wait seconds to generation block for fear that there is no transactins in block
+- `sleepTime` If not receive transactions, wait this seconds to generation block for fear that there is no transactins in block
 - `timeout` The maximum limit of block generation for every nodes
-- `deputyCount` Deputy node number
+- `deputyCount` The maximum Deputy node number
 - `termDuration` The block numbers between to snapshot blocks
 - `interimDuration` The block numbers of interim period
-- `connectionLimit` The node maximum number of connections
+- `connectionLimit` The maximum number of delay node connections
 
 chainID | description
 ---|---
@@ -70,7 +72,7 @@ chainID | description
 Deputy nodes confirm transactions and produce blocks.
 1. Run glemo with `console` command.
 ```
-glemo console -datadir=path/to/custom/data/folder
+glemo console -datadir=./data
 ```
 2. Create miner benefit account `incomeAddress` to receive mining benefit and term reward.
 ```
@@ -78,25 +80,17 @@ glemo console -datadir=path/to/custom/data/folder
 // Fill `address` with `founder` of `genesis.json`. So you can get the pre-mined LEMO
 lemo.account.newKeyPair()
 ```
-3. Create miner signing account`minerAddress`,this account is used to apply for candidates.
+3. Create miner signing account`minerAddress`, this account is used to apply for candidates and sign blocks.
 ```
 // Save `private` as file `nodekey` in datadir
 lemo.account.newKeyPair()
 ```
-4. Set deputy node information in `deputyNodes` of `genesis.json`, like this:
-```
-{
-	"minerAddress": "", // The address of miner benefit account
-	"nodeID": "", // The public of miner signing account
-	"rank": 0, // The initial rank of all deputy nodes
-	"votes": "17" // The initial votes count
-}
-```
-The `minerAddress` is address of packaging block. The `nodeID` is used in p2p handshake.
+4. Set deputy node information in `deputyNodesInfo` of `genesis.json`
+The `nodeID` can be filled by `minerAddress`, it is used in p2p handshake.
 
 5. Remove the directory `chaindata` in datadir, restart node
 ```
-glemo console -datadir=path/to/custom/data/folder
+glemo console -datadir=./data
 ```
 Start mining
 ```
