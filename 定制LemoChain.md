@@ -4,7 +4,6 @@ LemoChain可以通过创始块配置文件`genesis.json`实现定制。
 {
   "founder": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
   "extraData": "",
-  "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
   "gasLimit": 105000000,
   "timestamp": 1539051657,
   "deputyNodesInfo":[
@@ -30,15 +29,14 @@ LemoChain可以通过创始块配置文件`genesis.json`实现定制。
 - `founder`  16亿预挖LEMO的持有账户
 - `extraData` 创始块header中的备注字段，用来对链进行一些说明
 - `gasLimit` 创始块交易费用上限，用来限制块大小
-- `parentHash` 创始块的父块hash
 - `timestamp` 创始块建立时间，精确到秒
 - `deputyNodesInfo` 初始的候选节点注册信息
 	- `minerAddress` 节点挖矿签名的账号地址
 	- `incomeAddress` 收益地址
 	- `nodeID` 节点NodeID
-	- `host` 节点的p2p host
-	- `port` 节点的p2p port
-	- `introduction` 节点的自定义介绍
+	- `host` 节点的p2p host。仅用于展示
+	- `port` 节点的p2p port。仅用于展示
+	- `introduction` 节点的介绍。仅用于展示
 
 填好上面这个JSON文件中的配置，我们需要在启动每个Lemo节点前对其进行初始化
 ```
@@ -46,7 +44,7 @@ glemo init ./genesis.json --datadir=./data
 ```
 
 ### 配置文件
-这是运行LemoChain必备的文件，位于datadir目录下，名为：`config.json`
+这是运行LemoChain必备的文件，位于datadir目录下，名为：`config.json`  
 其中定义了链和本节点的一些运行参数
 ```json
 {
@@ -90,7 +88,7 @@ lemo.account.newKeyPair()
 // 把私钥`private`保存为数据目录下的`nodekey`文件
 lemo.account.newKeyPair()
 ```
-4. 配置共识节点。在`genesis.json`的`deputyNodesInfo`中配置一个共识节点信息
+4. 配置共识节点。在`genesis.json`的`deputyNodesInfo`中配置一个共识节点信息  
 其中`nodeID`可以直接填`minerAddress`，用于连接peer握手过程中非对称加密(必须和配置在本地的nodekey对应)
 
 5. 删除数据目录下的`chaindata`目录，重新启动节点

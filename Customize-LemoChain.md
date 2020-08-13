@@ -4,7 +4,6 @@ First, you'll need to create the genesis state of your networks, which all nodes
 {
   "founder": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
   "extraData": "",
-  "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
   "gasLimit": 105000000,
   "timestamp": 1539051657,
   "deputyNodes":[
@@ -26,15 +25,14 @@ First, you'll need to create the genesis state of your networks, which all nodes
 - `founder`  The owner of the 1.6 billion pre-miner LEMO.
 - `extraData` A property in genesis block's header, it is used to store some description about the chain.
 - `gasLimit` The transactions' gas limit of genesis block, it is used to limit the number of transactions in one block.
-- `parentHash` The parent block's hash of genesis block.
 - `timestamp` The genesis creation timestamp seconds.
 - `deputyNodes` Initial deputy node list
 	- `minerAddress` The address of the private key to sign block
 	- `incomeAddress` The account address to receive mining benefit
 	- `nodeID` The LemoChain node ID, it is from the public key whose private key is using for sign blocks
-	- `host` The node's p2p host
-	- `port` The node's p2p port
-	- `introduction` introduction of the node
+	- `host` The node's p2p host. Just for disply
+	- `port` The node's p2p port. Just for disply
+	- `introduction` introduction of the node. Just for disply
 
 With the genesis state defined in the above JSON file, you'll need to initialize every glemo node with it prior to starting it up to ensure all blockchain parameters are correctly set:
 ```
@@ -42,7 +40,7 @@ glemo init ./genesis.json -datadir=./data
 ```
 
 ### configuration file
-It is necessary for running LemoChain. It is located in `datadir` and named as `config.json`
+It is necessary for running LemoChain. It is located in `datadir` and named as `config.json`  
 It defines initial deputy node list and some running configuration about this node.
 ```json
 {
@@ -85,7 +83,7 @@ lemo.account.newKeyPair()
 // Save `private` as file `nodekey` in datadir
 lemo.account.newKeyPair()
 ```
-4. Set deputy node information in `deputyNodesInfo` of `genesis.json`
+4. Set deputy node information in `deputyNodesInfo` of `genesis.json`  
 The `nodeID` can be filled by `minerAddress`, it is used in p2p handshake.
 
 5. Remove the directory `chaindata` in datadir, restart node
