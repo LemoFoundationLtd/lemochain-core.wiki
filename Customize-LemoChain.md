@@ -2,22 +2,26 @@
 First, you'll need to create the genesis state of your networks, which all nodes need to be aware of and agree upon. This consists of a JSON file is called `genesis.json`:
 ```json
 {
-  "founder": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
-  "extraData": "",
-  "gasLimit": 105000000,
-  "timestamp": 1539051657,
-  "deputyNodes":[
+	"founder": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
+	"extraData": "",
+	"gasLimit": 105000000,
+	"timestamp": 1539051657,
+	"deputyNodesInfo": [
 		{
-			"minerAddress": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
-			"nodeID": "0x5e3600755f9b512a65603b38e30885c98cbac70259c3235c9b3f42ee563b480edea351ba0ff5748a638fe0aeff5d845bf37a3b437831871b48fd32f33cd9a3c0",
-			"rank": 0,
-			"votes": "17"
+			"minerAddress":  "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
+			"incomeAddress": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
+			"nodeID":        "0x5e3600755f9b512a65603b38e30885c98cbac70259c3235c9b3f42ee563b480edea351ba0ff5748a638fe0aeff5d845bf37a3b437831871b48fd32f33cd9a3c0",
+			"host":          "10.0.22.23",
+			"port":          "7001",
+			"introduction":  "the first node",
 		},
 		{
-			"minerAddress": "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
-			"nodeID": "0xddb5fc36c415799e4c0cf7046ddde04aad6de8395d777db4f46ebdf258e55ee1d698fdd6f81a950f00b78bb0ea562e4f7de38cb0adf475c5026bb885ce74afb0",
-			"rank": 1,
-			"votes": "16"
+			"minerAddress":  "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
+			"incomeAddress": "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
+			"nodeID":        "0xddb5fc36c415799e4c0cf7046ddde04aad6de8395d777db4f46ebdf258e55ee1d698fdd6f81a950f00b78bb0ea562e4f7de38cb0adf475c5026bb885ce74afb0",
+			"host":          "10.0.22.23",
+			"port":          "7002",
+			"introduction":  "I am the second node",
 		}
 	]
 }
@@ -26,7 +30,7 @@ First, you'll need to create the genesis state of your networks, which all nodes
 - `extraData` A property in genesis block's header, it is used to store some description about the chain.
 - `gasLimit` The transactions' gas limit of genesis block, it is used to limit the number of transactions in one block.
 - `timestamp` The genesis creation timestamp seconds.
-- `deputyNodes` Initial deputy node list
+- `deputyNodesInfo` Initial deputy node list
 	- `minerAddress` The address of the private key to sign block
 	- `incomeAddress` The account address to receive mining benefit
 	- `nodeID` The LemoChain node ID, it is from the public key whose private key is using for sign blocks
@@ -45,7 +49,7 @@ It defines initial deputy node list and some running configuration about this no
 ```json
 {
 	"chainID": "1203",
-	"sleepTime": "3000",
+	"sleepTime": "1000",
 	"timeout": "30000",
 	"deputyCount": "17",
 	"termDuration": "1000000",
@@ -54,7 +58,7 @@ It defines initial deputy node list and some running configuration about this no
 }
 ```
 - `chainID` The ID of LemoChain
-- `sleepTime` If not receive transactions, wait this seconds to generation block for fear that there is no transactins in block
+- `sleepTime` Sleep and stop making blocks. After this time, it will make block til receive any transaction
 - `timeout` The maximum limit of block generation for every nodes
 - `deputyCount` The maximum Deputy node number
 - `termDuration` The block numbers between to snapshot blocks

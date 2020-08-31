@@ -2,11 +2,11 @@
 LemoChain可以通过创始块配置文件`genesis.json`实现定制。
 ```json
 {
-  "founder": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
-  "extraData": "",
-  "gasLimit": 105000000,
-  "timestamp": 1539051657,
-  "deputyNodesInfo":[
+	"founder": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
+	"extraData": "",
+	"gasLimit": 105000000,
+	"timestamp": 1539051657,
+	"deputyNodesInfo": [
 		{
 			"minerAddress":  "Lemo83JW7TBPA7P2P6AR9ZC2WCQJYRNHZ4NJD4CY",
 			"incomeAddress": "Lemo83GN72GYH2NZ8BA729Z9TCT7KQ5FC3CR6DJG",
@@ -49,7 +49,7 @@ glemo init ./genesis.json --datadir=./data
 ```json
 {
 	"chainID": "1203",
-	"sleepTime": "3000",
+	"sleepTime": "1000",
 	"timeout": "30000",
 	"deputyCount": "17",
 	"termDuration": "1000000",
@@ -57,12 +57,12 @@ glemo init ./genesis.json --datadir=./data
 	"connectionLimit":"100"
 }
 ```
-- `chainID` LemoChain的ID
-- `sleepTime` 如果一直没有收到交易，那么会等待指定的时间后再出块，以免产生过多没有交易的区块
-- `timeout` 各节点出块的超时时间
-- `deputyCount`最大共识节点数
-- `termDuration` 两个快照块之间间隔的区块数
-- `interimDuration` 过渡期区块数
+- `chainID` LemoChain的ID，主网的chainID为1
+- `sleepTime` 相邻区块最小时间戳差值，单位：ms
+- `timeout` 出块超时时间，即相邻区块最大时间戳差值
+- `deputyCount`最大共识节点数，主网固定为17个
+- `termDuration` 两个快照块之间间隔的区块数，主网固定每隔100万个区块换届
+- `interimDuration` 过渡期区块数，用于当前届和上一届出块节点的过度，主网固定为1000个区块
 - `connectionLimit` 此节点的最大普通节点连接数
 
 chainID | 说明
