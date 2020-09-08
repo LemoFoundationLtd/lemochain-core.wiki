@@ -2,6 +2,7 @@ Welcome to the lemochain-core wiki!
 
 ### ENGLISH
 - [Customize LemoChain](https://github.com/LemoFoundationLtd/lemochain-go/wiki/Customize-LemoChain)
+- [How to deploy nodes](https://github.com/LemoFoundationLtd/lemochain-go/wiki/How-to-deploy-nodes)
 
 
 ### 中文
